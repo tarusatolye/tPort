@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "tPort",
+  "version": "0.1.0",
+  "identifier": "tr.tarus.port-yoneticisi",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1427",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "tPort",
+        "width": 340,
+        "height": 300,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "shadow": true
+      },
+      {
+        "label": "pencere",
+        "title": "tPort",
+        "width": 780,
+        "height": 600,
+        "minWidth": 680,
+        "minHeight": 480,
+        "resizable": true,
+        "visible": false,
+        "backgroundColor": "#16181d",
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNFRTZDOERFNUY0OTlCRkEKUldUNm0wbGYzc2ptUGp1NFZYOHZCUHhFYmI5a3U0QWtNNGtEYnJxVEd5OHZpR0pZLzVsT2NaZlIK",
+      "endpoints": [
+        "https://github.com/tarusatolye/tPort/releases/latest/download/latest.json"
+      ]
+    }
+  },
+  "bundle": {
+    "publisher": "tarusatolye",
+    "licenseFile": "license.txt",
+    "windows": {
+      "nsis": {
+        "languages": [
+          "Turkish",
+          "English"
+        ],
+        "installMode": "perMachine",
+        "installerHooks": "installer-hooks.nsh"
+      }
+    },
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": "all",
+    "category": "Utility",
+    "copyright": "© 2026 tarusatolye",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "infoPlist": "Info.plist",
+      "signingIdentity": "Developer ID Application: EMRE YILDIRIM (UQYJQL787C)",
+      "hardenedRuntime": true
+    }
+  }
+}

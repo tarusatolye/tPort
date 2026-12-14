@@ -1,0 +1,54 @@
+/* tPort — uygulamaya özgü stiller.
+   Kabuk dosyaları (tarus*.css) birebir kopyadır, elle değiştirilmez; burada yalnız
+   uygulamaya özgü yerleşim yazılır ve değerler kabuk token'larından gelir:
+   var(--sp-*), var(--r-*), var(--accent), --text, --muted, --bdr-*, --yuzey-*, --fs-*.
+   Yükleme sırası (main.tsx): tarus-taban → tarus → tarus-bilesen → tarus-tema-yamasi →
+   tarus-atomik → app.css. */
+
+:root {
+  /* Uygulama rengi: koyu krem; simge çizgisi beyaz. */
+  --uygulama-renk: #C8B89A;
+}
+
+html, body, #root { margin: 0; height: auto; }
+/* Taban kuralındaki body koyu/sabit zemini ve taşma davranışı uygulama penceresine uyarlanır. */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-md);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  transition: none;
+}
+body.is-popup { background: transparent; overflow: hidden; }
+* { box-sizing: border-box; }
+button { font-family: inherit; }
+
+/* ---- Ortak ---- */
+a.link { color: var(--accent-lt); cursor: pointer; text-decoration: none; }
+.tarus-badge { flex-shrink: 0; }
+
+/* ---- Açılır pencere ---- */
+.pm-kabuk-kok { width: calc(var(--sp-8) * 10 + var(--sp-5)); }
+/* Yalnız liste kayar: başlık, arama ve süzgeç yerinde kalır. İnce, oksuz çubuk. */
+.tp-liste { display: flex; flex-direction: column; gap: var(--sp-2); max-height: calc(var(--sp-8) * 13); overflow-y: auto; }
+.tp-liste > * { flex-shrink: 0; }
+.tp-liste::-webkit-scrollbar { width: var(--sp-1); }
+.tp-liste::-webkit-scrollbar-track { background: transparent; }
+.tp-liste::-webkit-scrollbar-thumb { border-radius: var(--r-xs); background: color-mix(in srgb, var(--muted) 45%, transparent); }
+.tp-ara { width: 100%; }
+.tp-oge { display: flex; flex-direction: column; gap: var(--sp-2); }
+.tp-satir { display: flex; align-items: center; gap: var(--sp-1); }
+.tp-ad { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.tp-baslik { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-alt { display: flex; align-items: center; gap: var(--sp-2); color: var(--muted); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.tp-alt .tarus-badge { border-radius: var(--r-sm); }
+.tp-hata { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-xs); color: var(--danger); }
+.pop-guncelleme { align-self: stretch; }
+
+/* ---- Ayarlar penceresi: kit sınıfları (tarus-ayar-*) kabuktan gelir; yalnız uygulamaya özgü yerleşim ---- */
+.ayar-ikili { display: flex; align-items: center; gap: var(--sp-2); }
+.ayar-ikili > .tarus-input { width: var(--ayar-denetim-genislik); }
+.ayar-ikili > .tarus-input.ayar-sayi { width: calc(var(--sp-8) * 3); }
+input[type="number"].tarus-input.ayar-sayi { text-align: right; }
+

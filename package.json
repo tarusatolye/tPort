@@ -1,0 +1,40 @@
+{
+  "name": "port-yoneticisi",
+  "private": true,
+  "version": "0.1.0",
+  "description": "tPort — macOS ve Windows için açık port ve geliştirme sunucusu yöneticisi",
+  "author": "tarusatolye <yazilim@tarus.tr>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "surum-esitle": "node scripts/surum-esitle.cjs",
+    "surum-kontrol": "node scripts/surum-esitle.cjs --kontrol",
+    "version": "node scripts/surum-esitle.cjs && git add src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock",
+    "prebuild": "node scripts/surum-esitle.cjs --kontrol",
+    "test": "node --test test/surum-esitle.test.cjs",
+    "denetim": "node scripts/denetim.mjs ."
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@tauri-apps/cli": "^2.2.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3"
+  }
+}

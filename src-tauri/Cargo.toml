@@ -1,0 +1,41 @@
+[package]
+name = "port-yoneticisi"
+version = "0.1.0"
+description = "tPort — macOS ve Windows için açık port ve geliştirme sunucusu yöneticisi"
+authors = ["tarusatolye <yazilim@tarus.tr>"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "port_yoneticisi_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-ico", "image-png", "macos-private-api"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+netstat2 = "0.11"
+sysinfo = "0.33"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_System_Registry",
+] }
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = true
+codegen-units = 1
+panic = "abort"
