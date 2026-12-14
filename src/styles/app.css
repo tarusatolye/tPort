@@ -30,12 +30,12 @@ a.link { color: var(--accent-lt); cursor: pointer; text-decoration: none; }
 
 /* ---- Açılır pencere ---- */
 .pm-kabuk-kok { width: calc(var(--sp-8) * 10 + var(--sp-5)); }
-/* Yalnız liste kayar: başlık, arama ve süzgeç yerinde kalır. İnce, oksuz çubuk. */
+/* Yalnız liste kayar: başlık, arama ve süzgeç yerinde kalır. İnce, oksuz çubuk (bütün pencerelerde). */
 .tp-liste { display: flex; flex-direction: column; gap: var(--sp-2); max-height: calc(var(--sp-8) * 13); overflow-y: auto; }
 .tp-liste > * { flex-shrink: 0; }
-.tp-liste::-webkit-scrollbar { width: var(--sp-1); }
-.tp-liste::-webkit-scrollbar-track { background: transparent; }
-.tp-liste::-webkit-scrollbar-thumb { border-radius: var(--r-xs); background: color-mix(in srgb, var(--muted) 45%, transparent); }
+::-webkit-scrollbar { width: var(--sp-1); }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: var(--r-xs); background: color-mix(in srgb, var(--muted) 45%, transparent); }
 .tp-ara { width: 100%; }
 .tp-oge { display: flex; flex-direction: column; gap: var(--sp-2); }
 .tp-satir { display: flex; align-items: center; gap: var(--sp-1); }

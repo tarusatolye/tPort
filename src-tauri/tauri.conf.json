@@ -59,8 +59,7 @@
           "Turkish",
           "English"
         ],
-        "installMode": "perMachine",
-        "installerHooks": "installer-hooks.nsh"
+        "installMode": "perMachine"
       }
     },
     "active": true,

@@ -12,10 +12,10 @@ const ornek = (port: number, name: string, label: string, kind: PortInfo["kind"]
   error, output: error ? "Error: listen EADDRINUSE" : null
 });
 let mockPorts: PortInfo[] = [
-  ornek(3000, "kurumsal-site", "Next.js", "dev"),
-  ornek(4001, "arkimetre", "Django", "dev"),
-  ornek(5173, "tMonitor", "Vite", "dev"),
-  ornek(8000, "yetki", "Django", "dev", true, "exited"),
+  ornek(3000, "magaza-sitesi", "Next.js", "dev"),
+  ornek(4001, "blog", "Django", "dev"),
+  ornek(5173, "panel", "Vite", "dev"),
+  ornek(8000, "api", "Django", "dev", true, "exited"),
   ornek(445, "System", "", "system", false),
   ornek(5432, "postgres", "PostgreSQL", "database")
 ];
