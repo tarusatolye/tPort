@@ -208,6 +208,45 @@ fn show_window(app: &AppHandle, page: Option<&str>) {
     }
 }
 
+/// Tepside uygulama logosu değil sade, tek renk çizgi simgesi: koyu görev çubuğunda beyaz, açıkta koyu.
+#[cfg(not(target_os = "macos"))]
+fn tepsi_simgesi() -> tauri::image::Image<'static> {
+    let beyaz = tauri::include_image!("icons/tray.png");
+    if !gorev_cubugu_acik() {
+        return beyaz;
+    }
+    let mut px = beyaz.rgba().to_vec();
+    for p in px.chunks_mut(4) {
+        p[..3].fill(20);
+    }
+    tauri::image::Image::new_owned(px, beyaz.width(), beyaz.height())
+}
+
+#[cfg(target_os = "windows")]
+fn gorev_cubugu_acik() -> bool {
+    use windows::core::w;
+    use windows::Win32::System::Registry::{RegGetValueW, HKEY_CURRENT_USER, RRF_RT_REG_DWORD};
+    let mut deger: u32 = 0;
+    let mut boy = std::mem::size_of::<u32>() as u32;
+    let sonuc = unsafe {
+        RegGetValueW(
+            HKEY_CURRENT_USER,
+            w!("Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"),
+            w!("SystemUsesLightTheme"),
+            RRF_RT_REG_DWORD,
+            None,
+            Some(std::ptr::from_mut(&mut deger).cast()),
+            Some(&mut boy),
+        )
+    };
+    sonuc.is_ok() && deger == 1
+}
+
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+fn gorev_cubugu_acik() -> bool {
+    false
+}
+
 fn build_menu(app: &AppHandle, lang: &str) -> tauri::Result<Menu<tauri::Wry>> {
     let (open, settings, quit) = if lang == "en" { ("Open", "Settings…", "Quit") } else { ("Aç", "Ayarlar…", "Çık") };
     Menu::with_items(
@@ -281,7 +320,7 @@ pub fn run() {
             #[cfg(target_os = "macos")]
             let tray = tray.icon(tauri::include_image!("icons/tray.png")).icon_as_template(true);
             #[cfg(not(target_os = "macos"))]
-            let tray = tray.icon(tauri::include_image!("icons/32x32.png"));
+            let tray = tray.icon(tepsi_simgesi());
             tray.on_menu_event(|app, event| match event.id.as_ref() {
                 "open" => show_popup(app),
                 "settings" => show_window(app, Some("ayarlar")),
