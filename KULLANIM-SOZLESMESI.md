@@ -15,7 +15,6 @@ tPort uygulamasını (bundan sonra "Uygulama") indirerek, kurarak veya kullanara
 ## 3. Uygulamaya Özgü Uyarılar
 - tPort, bilgisayarınızda çalışan süreçleri listeler; isteğinizle durdurur ve yeniden başlatır. Durdurulan bir süreçte kaydedilmemiş veri kaybolabilir.
 - Yeniden başlatma, sürecin komutunu ve çalışma klasörünü yineler; her sunucunun aynı biçimde açılacağı garanti edilmez.
-- Film/oyun gibi modlar, renk doğruluğu gerektiren profesyonel işler için kalibrasyon yerine geçmez.
 
 ## 4. "Olduğu Gibi" Sunum, Garanti Verilmemesi
 Uygulama **"olduğu gibi" ve "mevcut haliyle"** sunulur. Yayımlayan; belirli bir amaca uygunluk, kesintisiz veya hatasız çalışma, her donanım/sürücü/Windows/macOS sürümüyle uyumluluk dahil, açık ya da zımni hiçbir garanti vermez.
