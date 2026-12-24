@@ -1,7 +1,7 @@
 {
   "name": "port-yoneticisi",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "tPort — macOS ve Windows için açık port ve geliştirme sunucusu yöneticisi",
   "author": "tarusatolye <yazilim@tarus.tr>",
   "license": "MIT",

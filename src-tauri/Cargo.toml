@@ -1,6 +1,6 @@
 [package]
 name = "port-yoneticisi"
-version = "0.1.1"
+version = "0.1.2"
 description = "tPort — macOS ve Windows için açık port ve geliştirme sunucusu yöneticisi"
 authors = ["tarusatolye <yazilim@tarus.tr>"]
 license = "MIT"
